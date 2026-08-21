@@ -1,157 +1,893 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <title>15-Minute Smart City | GIS Urban Planning</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Poppins', sans-serif;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Goddess ♡</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #49323f;
+    overflow-x: hidden;
+
+    background:
+        radial-gradient(circle at 10% 10%, rgba(255,255,255,.95), transparent 25%),
+        radial-gradient(circle at 90% 15%, rgba(255,180,215,.65), transparent 30%),
+        radial-gradient(circle at 50% 100%, rgba(205,190,255,.6), transparent 35%),
+        linear-gradient(135deg,#ffeaf1,#f8e9ff,#e8f6ff);
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: -2;
+}
+
+.glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(95px);
+    opacity: .4;
+    animation: floatGlow 12s ease-in-out infinite alternate;
+}
+
+.glow.one {
+    width: 390px;
+    height: 390px;
+    background: #ff9fc0;
+    top: -130px;
+    left: -110px;
+}
+
+.glow.two {
+    width: 430px;
+    height: 430px;
+    background: #c5a5ff;
+    right: -140px;
+    bottom: -160px;
+    animation-delay: 3s;
+}
+
+.glow.three {
+    width: 270px;
+    height: 270px;
+    background: #a9eaff;
+    left: 40%;
+    top: 42%;
+    animation-delay: 6s;
+}
+
+@keyframes floatGlow {
+    from {
+        transform: translate(0,0) scale(1);
     }
-    body {
-      background: linear-gradient(135deg, #e3f2fd, #f8f9fa);
-      color: #222;
+
+    to {
+        transform: translate(45px,-35px) scale(1.15);
     }
-    header {
-      background: linear-gradient(90deg, #1e3c72, #2a5298);
-      color: white;
-      padding: 30px 20px;
-      text-align: center;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+.hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.heart {
+    position: absolute;
+    bottom: -50px;
+    opacity: 0;
+    animation: rise linear infinite;
+}
+
+.heart:nth-child(1) {
+    left: 7%;
+    font-size: 20px;
+    animation-duration: 10s;
+}
+
+.heart:nth-child(2) {
+    left: 20%;
+    font-size: 28px;
+    animation-duration: 13s;
+    animation-delay: 2s;
+}
+
+.heart:nth-child(3) {
+    left: 42%;
+    font-size: 17px;
+    animation-duration: 9s;
+    animation-delay: 4s;
+}
+
+.heart:nth-child(4) {
+    left: 64%;
+    font-size: 25px;
+    animation-duration: 12s;
+    animation-delay: 1s;
+}
+
+.heart:nth-child(5) {
+    left: 82%;
+    font-size: 19px;
+    animation-duration: 11s;
+    animation-delay: 5s;
+}
+
+.heart:nth-child(6) {
+    left: 94%;
+    font-size: 26px;
+    animation-duration: 14s;
+    animation-delay: 3s;
+}
+
+@keyframes rise {
+
+    0% {
+        transform: translateY(0) rotate(0);
+        opacity: 0;
     }
-    header h1 {
-      font-size: 2.6rem;
-      font-weight: 700;
-      letter-spacing: 1px;
+
+    15% {
+        opacity: .6;
     }
-    header p {
-      margin-top: 10px;
-      font-size: 1.1rem;
-      opacity: 0.9;
+
+    80% {
+        opacity: .3;
     }
-    .container {
-      max-width: 1200px;
-      margin: 40px auto;
-      padding: 20px;
+
+    100% {
+        transform: translateY(-115vh) rotate(360deg);
+        opacity: 0;
     }
-    .map-card {
-      background: white;
-      border-radius: 20px;
-      padding: 25px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
-      transition: transform 0.3s ease;
+}
+
+main {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+}
+
+.card {
+    width: min(720px,100%);
+    padding: 52px 42px;
+    border-radius: 40px;
+
+    background: rgba(255,255,255,.64);
+
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
+
+    border: 1px solid rgba(255,255,255,.82);
+
+    box-shadow:
+        0 30px 90px rgba(110,65,100,.18),
+        inset 0 1px 0 rgba(255,255,255,.95);
+
+    text-align: center;
+
+    animation: entrance 1s ease;
+}
+
+@keyframes entrance {
+
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(.96);
     }
-    .map-card:hover {
-      transform: translateY(-6px);
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
     }
-    .map-card img {
-      width: 100%;
-      border-radius: 15px;
-      border: 4px solid #1e3c72;
+}
+
+.label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    opacity: .5;
+    margin-bottom: 20px;
+}
+
+.heart-icon {
+    width: 92px;
+    height: 92px;
+
+    margin: auto;
+
+    border-radius: 50%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 44px;
+
+    background: rgba(255,255,255,.78);
+
+    box-shadow:
+        0 15px 40px rgba(255,120,165,.2);
+
+    animation: heartbeat 2s infinite;
+}
+
+@keyframes heartbeat {
+
+    0%,100% {
+        transform: scale(1);
     }
-    .section-title {
-      text-align: center;
-      margin: 50px 0 20px;
-      font-size: 2rem;
-      font-weight: 600;
-      color: #1e3c72;
+
+    50% {
+        transform: scale(1.09);
     }
-    .info-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 20px;
+}
+
+h1 {
+    margin-top: 24px;
+
+    font-size: clamp(38px,8vw,62px);
+
+    letter-spacing: -2px;
+
+    background:
+        linear-gradient(135deg,#d95d89,#a66dd6);
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    margin-top: 12px;
+
+    font-size: 16px;
+    line-height: 1.7;
+
+    opacity: .65;
+}
+
+.intro {
+    margin-top: 32px;
+
+    padding: 27px;
+
+    border-radius: 27px;
+
+    background: rgba(255,255,255,.5);
+
+    border:
+        1px solid rgba(255,255,255,.76);
+
+    line-height: 1.9;
+
+    font-size: 16px;
+}
+
+.intro strong {
+    color: #df628d;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    margin: 38px 0 25px;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+
+    height: 1px;
+
+    flex: 1;
+
+    background: rgba(70,45,60,.15);
+}
+
+.divider span {
+    font-size: 12px;
+    opacity: .5;
+}
+
+.number {
+    font-size: 11px;
+
+    letter-spacing: 3px;
+
+    opacity: .4;
+
+    margin-bottom: 18px;
+}
+
+.compliment {
+    min-height: 125px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    max-width: 590px;
+
+    margin: auto;
+
+    font-size: clamp(21px,4vw,29px);
+
+    line-height: 1.5;
+
+    font-weight: 600;
+
+    opacity: 0;
+
+    transform: translateY(15px);
+
+    transition: .45s ease;
+}
+
+.compliment.show {
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+button {
+    margin-top: 22px;
+
+    border: none;
+
+    padding: 15px 32px;
+
+    border-radius: 999px;
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    background:
+        linear-gradient(135deg,#ff79a4,#d989e8);
+
+    box-shadow:
+        0 12px 30px rgba(225,100,160,.28);
+
+    transition: .3s ease;
+}
+
+button:hover {
+    transform: translateY(-3px) scale(1.03);
+
+    box-shadow:
+        0 17px 38px rgba(225,100,160,.35);
+}
+
+button:active {
+    transform: scale(.96);
+}
+
+.final {
+    display: none;
+
+    margin-top: 30px;
+
+    animation: finalIn .8s ease;
+}
+
+@keyframes finalIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(20px);
     }
-    .info-box {
-      background: white;
-      padding: 20px;
-      border-radius: 15px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-      transition: all 0.3s ease;
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
-    .info-box:hover {
-      transform: scale(1.05);
-      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+.final-box {
+    padding: 34px;
+
+    border-radius: 30px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.78),
+            rgba(255,229,240,.72)
+        );
+
+    border:
+        1px solid rgba(255,255,255,.82);
+
+    line-height: 1.9;
+
+    font-size: 16px;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.9);
+}
+
+.final-box h2 {
+    font-size: 29px;
+
+    margin-bottom: 18px;
+
+    background:
+        linear-gradient(135deg,#d95d89,#a66dd6);
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.highlight {
+    color: #df628d;
+
+    font-size: 24px;
+
+    font-weight: 700;
+}
+
+.goddess {
+    font-size: 28px;
+
+    font-weight: 700;
+
+    color: #cf5d8b;
+
+    display: inline-block;
+
+    animation: softPulse 2.5s infinite;
+}
+
+@keyframes softPulse {
+
+    0%,100% {
+        transform: scale(1);
     }
-    .info-box h3 {
-      color: #2a5298;
-      margin-bottom: 10px;
+
+    50% {
+        transform: scale(1.04);
     }
-    .info-box p {
-      font-size: 0.95rem;
-      line-height: 1.6;
+}
+
+.signature {
+    margin-top: 27px;
+
+    font-style: italic;
+
+    opacity: .62;
+}
+
+.footer {
+    margin-top: 24px;
+
+    font-size: 13px;
+
+    line-height: 1.8;
+
+    opacity: .55;
+}
+
+@media(max-width:600px) {
+
+    main {
+        padding: 15px 10px;
     }
-    footer {
-      margin-top: 60px;
-      background: #1e3c72;
-      color: white;
-      text-align: center;
-      padding: 20px;
-      font-size: 0.9rem;
-      letter-spacing: 0.5px;
+
+    .card {
+        padding: 38px 20px;
+
+        border-radius: 30px;
     }
-  </style>
+
+    .intro,
+    .final-box {
+        padding: 22px;
+    }
+
+    h1 {
+        letter-spacing: -1px;
+    }
+}
+
+</style>
 </head>
+
 <body>
-<header>
-  <h1>15-Minute Smart City</h1>
-  <p>GIS-Based Urban Planning & Sustainable Transport Model</p>
-</header>
-<div class="container">
-  <div class="map-card">
-    <img src="Gemini_Generated_Image_i14lsei14lsei14l.png" alt="15 Minute City GIS Map">
-  </div>
-  <h2 class="section-title">City Planning Highlights</h2>
-  <div class="info-grid">
-    <div class="info-box">
-      <h3>Central Hub</h3>
-      <p>
-        The city center includes schools, hospitals, offices, and malls,
-        ensuring all essential services are easily accessible.
-      </p>
-    </div>
-    <div class="info-box">
-      <h3> Residential Areas</h3>
-      <p>
-        Residential zones are planned around the central hub to reduce
-        travel time and improve quality of life.
-      </p>
+
+<div class="background">
+    <div class="glow one"></div>
+    <div class="glow two"></div>
+    <div class="glow three"></div>
+</div>
+
+<div class="hearts">
+    <div class="heart">♡</div>
+    <div class="heart">♥</div>
+    <div class="heart">♡</div>
+    <div class="heart">♥</div>
+    <div class="heart">♡</div>
+    <div class="heart">♥</div>
+</div>
+
+<main>
+
+<div class="card">
+
+    <div class="label">
+        just for you ♡
     </div>
 
-    <div class="info-box">
-      <h3> Tram Connectivity</h3>
-      <p>
-        Tram lines connect all areas with stations placed every 400–800 meters
-        for easy public transport access.
-      </p>
+    <div class="heart-icon">
+        ♡
     </div>
-    <div class="info-box">
-      <h3> Active Transport</h3>
-      <p>
-        Dedicated walking and cycling paths promote healthy lifestyles and
-        reduce pollution.
-      </p>
+
+    <h1>
+        Hey, you.
+    </h1>
+
+    <p class="subtitle">
+        Come here for a minute.<br>
+        I have something I want you to remember.
+    </p>
+
+    <div class="intro">
+
+        I don't know exactly what's going on
+        inside your head right now,
+
+        and you don't have to explain everything
+        if you're not ready.
+
+        <br><br>
+
+        But whatever happened,
+
+        <strong>
+            you don't have to face this moment alone.
+        </strong>
+
+        <br><br>
+
+        I'm here for you. ❤️
+
     </div>
-    <div class="info-box">
-      <h3>15-Minute Zone</h3>
-      <p>
-        All daily needs are reachable within 15 minutes, making the city
-        efficient, eco-friendly, and sustainable.
-      </p>
+
+    <div class="divider">
+        <span>
+            12 little reminders from me
+        </span>
     </div>
-    <div class="info-box">
-      <h3> Eco-Friendly Design</h3>
-      <p>
-        Reduced traffic, lower carbon emissions, and smart land use
-        make this city environmentally responsible.
-      </p>
-    </div>  
-  </div>
+
+    <div
+        class="number"
+        id="number"
+    >
+        0 / 12
+    </div>
+
+    <div
+        class="compliment"
+        id="compliment"
+    >
+        Tap the button...
+        I have something to tell you ♡
+    </div>
+
+    <button
+        id="button"
+        onclick="nextCompliment()"
+    >
+        Tell me ✨
+    </button>
+
+    <div
+        class="final"
+        id="final"
+    >
+
+        <div class="final-box">
+
+            <h2>
+                Okay... now listen to me. 🫶
+            </h2>
+
+            <p>
+
+                Why are you feeling so depressed right now?
+
+                <br><br>
+
+                You don't have to tell me immediately.
+                Take your time.
+                I'll listen whenever you're ready.
+
+                <br><br>
+
+                And if you're crying...
+
+                <br>
+
+                <span class="highlight">
+                    it's okay to cry.
+                </span>
+
+                <br><br>
+
+                Don't feel like you have to hide it from me.
+                You don't have to pretend that everything
+                is perfectly fine.
+
+                <br><br>
+
+                Take a breath.
+
+                <br><br>
+
+                Look at this little page again
+                and remember who made it for you. 🤍
+
+                <br><br>
+
+                You deserve someone who listens to you,
+                understands you,
+                stays patient with you,
+                and doesn't disappear when things get difficult.
+
+                <br><br>
+
+                And I want you to know...
+
+                <br>
+
+                <span class="highlight">
+                    I want to be that person for you.
+                </span>
+
+                <br><br>
+
+                No matter how bad your day is.
+                No matter how quiet you become.
+                No matter how much you need some time.
+
+                <br><br>
+
+                I'll still care.
+
+                <br><br>
+
+                I like you.
+                More than I probably know how to explain properly. 🥹
+
+                <br><br>
+
+                And yes...
+
+                <br>
+
+                <span class="highlight">
+                    I love you. ❤️
+                </span>
+
+                <br><br>
+
+                So please don't forget this.
+
+                <br><br>
+
+                <span class="goddess">
+                    You're always my goddess. 👑❤️
+                </span>
+
+                <br><br>
+
+                You don't need to be happy right now.
+                You don't need to solve everything tonight.
+
+                <br><br>
+
+                Just take things one moment at a time.
+
+                <br><br>
+
+                And if you need someone...
+
+                <br>
+
+                <span class="highlight">
+                    I'm here.
+                </span>
+
+                <br><br>
+
+                I'm not asking you to explain everything.
+
+                I'm just reminding you that
+                you don't have to carry everything alone.
+
+                <br><br>
+
+                <strong>
+                    Stay safe, okiee? ❤️
+                </strong>
+
+            </p>
+
+            <div class="signature">
+                From the person who will always be
+                rooting for his goddess ♡
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+
+        If things ever feel too overwhelming,
+        come to me, okay?
+
+        You can tell me everything,
+        tell me nothing,
+        cry, stay quiet —
+        whatever you need.
+
+        <br><br>
+
+        I'm here with you,
+        and you're not alone. 🤍🫶
+
+    </div>
+
 </div>
-<footer>
-  GIS-Based Digital City Map | Project From 8MB Class Thank You
-</footer>
+
+</main>
+
+<script>
+
+const compliments = [
+
+    "You're genuinely so cute. And yes, I'm absolutely going to keep saying it. 🥹❤️",
+
+    "Your smile is honestly one of the cutest things ever. It can make everything feel a little brighter.",
+
+    "You're prettier than you probably realise, and I really hope you see yourself the way I see you sometimes. ✨",
+
+    "You have such an adorable personality. Seriously... how are you this cute? 😭❤️",
+
+    "There's something really special about the way you are. You don't need to change yourself to be loved.",
+
+    "You somehow make even the most random conversations feel special. That's one of my favourite things about you.",
+
+    "Your eyes are really pretty. And no, you cannot argue with me about this one. 😌",
+
+    "You deserve kindness, patience, and someone who genuinely listens to you. And I want you to know that I want to be that person for you, no matter what.",
+
+    "Even on your worst days, when you don't feel like yourself, you're still someone incredibly important and worth caring about.",
+
+    "You have this tiny little way of making people smile without even trying. And honestly, I love that about you.",
+
+    "You're beautiful, adorable, slightly annoying sometimes... but somehow that just makes you even more you. 😂❤️",
+
+    "And finally... you don't have to be perfect. You don't have to have everything figured out. Just being you is already more than enough for me. ❤️"
+
+];
+
+let current = 0;
+
+function nextCompliment() {
+
+    const box =
+        document.getElementById("compliment");
+
+    const number =
+        document.getElementById("number");
+
+    const button =
+        document.getElementById("button");
+
+    if (current < compliments.length) {
+
+        box.classList.remove("show");
+
+        setTimeout(() => {
+
+            box.textContent =
+                compliments[current];
+
+            current++;
+
+            number.textContent =
+                current + " / 12";
+
+            box.classList.add("show");
+
+            if (current === 12) {
+
+                button.textContent =
+                    "One last thing... 💗";
+
+            }
+
+        },300);
+
+    } else {
+
+        button.style.display =
+            "none";
+
+        number.style.display =
+            "none";
+
+        document.getElementById("final").style.display =
+            "block";
+
+        document.getElementById("final").scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+    }
+}
+
+document.addEventListener("click", function(e) {
+
+    if (e.target.tagName !== "BUTTON") return;
+
+    const heart =
+        document.createElement("div");
+
+    heart.textContent = "♥";
+
+    heart.style.position = "fixed";
+    heart.style.left = e.clientX + "px";
+    heart.style.top = e.clientY + "px";
+    heart.style.fontSize = "20px";
+    heart.style.pointerEvents = "none";
+    heart.style.zIndex = "9999";
+    heart.style.transition = "1s ease";
+
+    document.body.appendChild(heart);
+
+    requestAnimationFrame(() => {
+
+        heart.style.transform =
+            "translateY(-90px) scale(1.6)";
+
+        heart.style.opacity =
+            "0";
+    });
+
+    setTimeout(() => {
+
+        heart.remove();
+
+    },1000);
+
+});
+
+</script>
+
 </body>
 </html>
